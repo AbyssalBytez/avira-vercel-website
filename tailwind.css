@@ -1839,6 +1839,9 @@ video {
 .mt-1 {
   margin-top: 0.25rem;
 }
+.mt-3 {
+  margin-top: 0.75rem;
+}
 .py-24 {
   padding-top: 6rem;
   padding-bottom: 6rem;
@@ -1868,6 +1871,9 @@ video {
 }
 .border-avira-text\/20 {
   border-color: color-mix(in srgb, var(--color-text) 20%, transparent);
+}
+.border-avira-text\/25 {
+  border-color: color-mix(in srgb, var(--color-text) 25%, transparent);
 }
 .border-avira-gold\/30 {
   border-color: color-mix(in srgb, var(--color-gold) 30%, transparent);
@@ -1908,6 +1914,9 @@ video {
 }
 .font-semibold {
   font-weight: 600;
+}
+.items-baseline {
+  align-items: baseline;
 }
 
 /* The payment icon lives inside the .payment-card sibling of the radio,

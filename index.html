@@ -161,6 +161,16 @@
             }
         }
 
+        /* Sticky footers live on a translucent sheet, so a solid canvas fill
+           read as a differently-coloured band on phones. Letting the sheet show
+           through, with the content frosting as it passes beneath, keeps the
+           footer the same colour as the surface it sits on. */
+        .sheet-action-bar {
+            background: transparent;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
         .glass-menu {
             background: rgba(243, 234, 216, 0.97);
             backdrop-filter: blur(20px);
@@ -1589,7 +1599,7 @@
                         class="font-inter text-avira-textMuted leading-relaxed text-sm md:text-base mb-6"></p>
                 </div>
                 <div
-                    class="flex items-center gap-4 pt-4 border-t border-avira-text/10 sticky bottom-0 bg-[var(--bg-canvas)] md:bg-transparent">
+                    class="sheet-action-bar flex items-center gap-4 pt-4 border-t border-avira-text/10 sticky bottom-0">
                     <div class="flex items-center border border-avira-text/20 rounded-xl bg-avira-text/5">
                         <button class="px-4 py-3 text-avira-textMuted hover:text-avira-text transition"
                             onclick="changeModalQty(-1)" aria-label="Decrease quantity">-</button>
@@ -2808,7 +2818,7 @@ Total Amount: \u20B9${finalTotal}
                         <h3 class="text-xl md:text-2xl font-playfair text-avira-text text-center mb-4 leading-tight">${q.question}</h3>
                         <div class="space-y-2 mb-4">${options}</div>
                     </div>
-                    <div class="flex justify-between items-center pt-3 border-t border-avira-text/10 sticky bottom-0 bg-[var(--bg-canvas)] md:bg-transparent">
+                    <div class="sheet-action-bar flex justify-between items-center pt-3 border-t border-avira-text/10 sticky bottom-0">
                         <button onclick="prevStep()" class="text-xs uppercase tracking-widest text-avira-textMuted hover:text-avira-text transition-colors ${step === 0 ? "opacity-0 pointer-events-none" : ""}">Back</button>
                         <button onclick="nextStep()" class="quiz-next px-8 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 ${sel != null ? "is-ready" : ""}">${isLast ? "Reveal" : "Next"}</button>
                     </div>
